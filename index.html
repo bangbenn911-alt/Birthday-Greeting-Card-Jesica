@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hadiah Pertama Adek ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* BASE SETUP */
+        body { margin: 0; background: #1a1a2e; font-family: 'Poppins', sans-serif; overflow: hidden; height: 100vh; }
+        
+        /* BACKGROUND LONDON */
+        .city-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: url('https://img.imghippo.com/i/sP0oK1721200789.jpg'); background-size: cover; background-position: center; opacity: 0.3; z-index: 0; }
+        .falling-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+        .element { position: absolute; animation: fall linear infinite; }
+        @keyframes fall { 0% { transform: translateY(-10vh); } 100% { transform: translateY(110vh); } }
+
+        /* OVERLAY START */
+        #welcome-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #dfd8d0; display: flex; justify-content: center; align-items: center; z-index: 1000; flex-direction: column; text-align: center; }
+        .start-btn { padding: 15px 30px; font-size: 18px; border-radius: 50px; border: none; background: #8b6b61; color: white; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+        /* HEADER */
+        header { position: absolute; top: 10px; left: 10px; z-index: 10; width: 220px; color: white; font-size: 12px; font-weight: bold; text-shadow: 1px 1px 2px black; }
+        .heart { display: inline-block; animation: beat 1s infinite; color: #ff4d6d; }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+
+        /* BUKU & SLIDE */
+        #book { position: relative; width: 90vw; max-width: 400px; height: 75vh; margin: 10vh auto; z-index: 5; }
+        .slide { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: #fffaf0; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            padding: 20px; text-align: center; border: 2px solid #e0e0e0;
+            opacity: 0; visibility: hidden;
+            transition: opacity 1.2s ease, transform 1.2s ease;
+            transform: translateY(20px);
+        }
+        .slide.active { opacity: 1; visibility: visible; transform: translateY(0); }
+
+        /* FOTO/VIDEO */
+        .photo-box { width: 100%; flex: 1; display: flex; justify-content: center; align-items: center; overflow: hidden; margin-bottom: 10px; }
+        img, video { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 5px; }
+        .vintage-text { font-family: 'Dancing Script', cursive; font-size: 1.3rem; color: #5d4037; margin: 10px 0; padding: 0 10px; }
+        
+        /* NAVIGASI */
+        .nav-btn { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #8b6b61; color: white; padding: 10px 25px; border-radius: 20px; border: none; cursor: pointer; z-index: 100; }
+    </style>
+</head>
+<body>
+
+    <div class="city-bg"></div>
+    <div class="falling-container" id="fallingContainer"></div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://archive.org/download/nuca-crolatte-official-music-video-mc-1/NUCA%20-%20CROLATTE%20%28OFFICIAL%20MUSIC%20VIDEO%29-mc%20%281%29.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="clickSound">
+        <source src="https://www.soundjay.com/buttons/sounds/button-10.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="welcome-overlay">
+        <h1 style="font-family: 'Dancing Script'; color: #8b6b61;">Untuk Adek Sayang ✨</h1>
+        <button class="start-btn" onclick="startExperience()">HADIAH PERTAMA ADEK 📖</button>
+    </div>
+
+    <header>
+        <p><span class="heart">❤️</span> Selamat bertambah usia yang ke 23 tahun Adek </p>
+    </header>
+
+    <div id="book">
+        <div class="slide active">
+            <div class="photo-box"><img src="https://archive.org/download/adek_20260425_202604/Adek.jpg" alt="Cover"></div>
+            <p class="vintage-text">HAPPY BIRTHDAY </p>
+        </div>
+
+        <div class="slide" style="background-image: url('https://img.imghippo.com/i/F1qXm1721200155.jpg'); background-size: cover; background-position: center;">
+            <div style="background: rgba(255,255,255,0.7); padding: 15px; border-radius: 10px; width: 100%;">
+                <div class="photo-box"><img src="https://archive.org/download/img-20260228-wa-0054/IMG-20260228-WA0054.jpg" alt="Foto"></div>
+                <p class="vintage-text">selamat ulang tahun yah cantik</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="photo-box"><img src="https://archive.org/download/img-20260203-wa-0057/IMG-20260203-WA0057.jpg" alt="Foto1"></div>
+            <p style="font-size: 0.8rem;">Hay adek bayi, ini tahun pertama aku bisa ngucapin hari lahir kamu, selamat yah sayang semoga diumur yang sekarang kamu jadi pribadi jauh lebih baik dari tahun tahun sebelumnya</p>
+            <div class="photo-box"><img src="https://archive.org/download/img-20260228-wa-0078/IMG-20260228-WA0078.jpg" alt="Foto2"></div>
+            <p style="font-size: 0.8rem;">Semangat terus yah adek cantik untuk diumur yang sekarang</p>
+        </div>
+
+        <div class="slide">
+            <div class="photo-box"><img src="https://archive.org/download/img-20260425-wa-0003/IMG-20260425-WA0003.jpg" alt="Foto"></div>
+            <p class="vintage-text">adek harus tau mas bener bener sayang sama adek</p>
+            <span style="font-size: 30px;">🎂✨🎈</span>
+        </div>
+
+        <div class="slide">
+            <div class="photo-box"><video controls><source src="https://archive.org/download/vid-20260218-035359-007/VID_20260218_035359_007.mp4" type="video/mp4"></video></div>
+            <p class="vintage-text">Moment yang mas seneng pertama kali kita main agak jauh</p>
+        </div>
+
+        <div class="slide">
+            <div class="photo-box"><img src="https://archive.org/download/img-20260425-wa-0007/IMG-20260425-WA0007.jpg" alt="Foto"></div>
+            <p class="vintage-text">semoga apa yang adek inginkan allah bisa qabulkan aamiin</p>
+        </div>
+
+        <div class="slide">
+            <h1 class="vintage-text" style="font-size: 2rem;">semoga kita bisa berjodoh aamiin</h1>
+            <div style="font-size: 50px;">🎆✨🎊</div>
+        </div>
+    </div>
+
+    <button id="nextBtn" class="nav-btn" onclick="nextSlide()">Selanjutnya →</button>
+
+    <script>
+        function startExperience() {
+            document.getElementById('welcome-overlay').style.display = 'none';
+            document.getElementById('bgMusic').play();
+            createElements();
+        }
+
+        let current = 0;
+        const slides = document.querySelectorAll('.slide');
+        const nextBtn = document.getElementById('nextBtn');
+        const clickSound = document.getElementById('clickSound');
+
+        function nextSlide() {
+            // Mainkan suara klik
+            clickSound.currentTime = 0; // Reset ke awal jika diklik cepat
+            clickSound.play();
+            
+            // Transisi slide
+            slides[current].classList.remove('active');
+            current++;
+            if (current < slides.length) { slides[current].classList.add('active'); }
+            if (current === slides.length - 1) { nextBtn.style.display = 'none'; }
+        }
+
+        function createElements() {
+            const container = document.getElementById('fallingContainer');
+            const icons = ['🎈', '✨', '🎂', '🎊'];
+            for(let i=0; i<30; i++) {
+                const div = document.createElement('div');
+                div.classList.add('element');
+                div.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                div.style.left = Math.random() * 100 + 'vw';
+                div.style.fontSize = Math.random() * 20 + 10 + 'px';
+                div.style.animationDuration = Math.random() * 5 + 5 + 's';
+                div.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(div);
+            }
+        }
+    </script>
+</body>
+</html>
